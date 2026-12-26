@@ -29,7 +29,9 @@ questions.
 
 <br/>
 
-<img src="assets/preview.svg" alt="JobFit Agent interface preview" width="100%" />
+<img src="assets/demo.gif" alt="JobFit Agent demo" width="100%" />
+
+**[Watch the full demo video](demo.mp4)**
 
 <br/>
 
@@ -332,7 +334,8 @@ jobfit-agent/
 - [ ] Proper automated tests with multiple resume/JD pairs
 - [ ] JD-side chunking and requirement-level evidence
 - [ ] Larger skill taxonomy with categories
-- [ ] Demo video and hosted deployment
+- [x] Demo GIF and video
+- [ ] Hosted deployment
 
 <br/>
 
