@@ -1,0 +1,11 @@
+backend/venv/
+__pycache__/
+*.pyc
+.env
+backend/.env
+backend/test_pdf_reader.py
+backend/test_skill_matcher.py
+.vscode/
+*.db
+backend/chroma_db/
+backend/test_*.py
