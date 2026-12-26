@@ -1,16 +1,22 @@
-# JobFit Agent backend entry point.
-# This file only starts the server and connects routes.
-# Agent and RAG logic will live in their own folders.
+# FastAPI app entry point. Wiring only, no business logic here.
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from routes.match import router as match_router
 
 app = FastAPI(title="JobFit Agent")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(match_router)
 
 
 @app.get("/")
 def health_check():
-    # Simple test route to confirm the server is running.
     return {"status": "ok", "project": "JobFit Agent"}
