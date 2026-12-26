@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="JobFit Agent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18181b"/>
+      <stop offset="0.55" stop-color="#12241d"/>
+      <stop offset="1" stop-color="#064e3b"/>
+      <animate attributeName="x1" values="0;0.25;0" dur="18s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0.75;1" dur="18s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+
+  <g stroke="#ffffff" stroke-opacity="0.07">
+    <path d="M0 85H1200M0 170H1200M0 255H1200"/>
+    <path d="M200 0V340M400 0V340M600 0V340M800 0V340M1000 0V340"/>
+  </g>
+
+  <g fill="#34d399">
+    <circle cx="930" cy="82" r="5">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1015" cy="150" r="4">
+      <animate attributeName="opacity" values="1;0.3;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="955" cy="238" r="6">
+      <animate attributeName="opacity" values="0.4;0.95;0.4" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1080" cy="255" r="4">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5">
+    <path d="M930 82L1015 150L955 238L1080 255"/>
+    <path d="M930 82L955 238"/>
+  </g>
+
+  <rect x="72" y="58" width="58" height="58" rx="12" fill="#f4f1ea"/>
+  <text x="101" y="97" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#18181b">JF</text>
+
+  <text x="72" y="178" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="#ffffff">JobFit Agent</text>
+  <text x="74" y="222" font-family="Inter, Arial, sans-serif" font-size="24" fill="#d4d4d8">Know exactly how your resume fits the job.</text>
+  <text x="74" y="256" font-family="Inter, Arial, sans-serif" font-size="19" fill="#a7f3d0">Counted score. Hybrid RAG evidence. No proof, no claim.</text>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="72" y="282" width="128" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="136" y="304" text-anchor="middle" fill="#ffffff">LangGraph</text>
+
+    <rect x="212" y="282" width="104" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="264" y="304" text-anchor="middle" fill="#ffffff">Hybrid RAG</text>
+
+    <rect x="328" y="282" width="96" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="376" y="304" text-anchor="middle" fill="#ffffff">FastAPI</text>
+
+    <rect x="436" y="282" width="100" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="486" y="304" text-anchor="middle" fill="#ffffff">Next.js</text>
+  </g>
+</svg>

@@ -1,11 +1,23 @@
-# API route for resume and job description matching.
+# API routes for resume and job description matching.
 
 from fastapi import APIRouter, File, Form, UploadFile
+from pydantic import BaseModel
 
 from agent.graph import build_graph
+from services.skill_matcher import find_skills
 
 router = APIRouter()
 graph = build_graph()
+
+
+class SkillsRequest(BaseModel):
+    jd_text: str
+
+
+@router.post("/skills")
+def preview_skills(request: SkillsRequest):
+    # Quick preview: which known skills does this JD ask for?
+    return {"jd_skills": find_skills(request.jd_text)}
 
 
 @router.post("/match")

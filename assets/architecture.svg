@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="JobFit Agent architecture">
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18181b"/>
+      <stop offset="0.6" stop-color="#12241d"/>
+      <stop offset="1" stop-color="#064e3b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f4f1ea"/>
+  <rect width="1600" height="168" fill="url(#header)"/>
+  <rect x="64" y="48" width="72" height="72" rx="16" fill="#f4f1ea"/>
+  <text x="100" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#18181b">JF</text>
+  <text x="164" y="82" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#ffffff">How JobFit Agent works</text>
+  <text x="166" y="122" font-family="Inter, Arial, sans-serif" font-size="20" fill="#d4d4d8">Six LangGraph steps · one shared state · evidence before claims</text>
+  <text x="1536" y="92" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="750" fill="#34d399">No proof, no claim</text>
+
+  <!-- Layer labels -->
+  <g font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#71717a">
+    <text x="64" y="220">USER GIVES</text>
+    <text x="430" y="220">AGENT READS</text>
+    <text x="790" y="220">AGENT CHECKS</text>
+    <text x="1160" y="220">AGENT WRITES</text>
+  </g>
+
+  <!-- Inputs -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="248" width="270" height="150" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+    <circle cx="112" cy="296" r="24" fill="#ecfdf5"/>
+    <text x="112" y="305" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">PDF</text>
+    <text x="152" y="292" font-size="23" font-weight="800" fill="#18181b">Resume</text>
+    <text x="152" y="320" font-size="15" fill="#71717a">one PDF file</text>
+    <text x="92" y="366" font-size="14" fill="#52525b">Processed in memory.</text>
+    <text x="92" y="388" font-size="14" fill="#52525b">Never stored.</text>
+
+    <rect x="64" y="438" width="270" height="150" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+    <circle cx="112" cy="486" r="24" fill="#ecfdf5"/>
+    <text x="112" y="495" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">JD</text>
+    <text x="152" y="482" font-size="23" font-weight="800" fill="#18181b">Job description</text>
+    <text x="152" y="510" font-size="15" fill="#71717a">pasted text</text>
+    <text x="92" y="556" font-size="14" fill="#52525b">Skills preview appears</text>
+    <text x="92" y="578" font-size="14" fill="#52525b">while typing.</text>
+  </g>
+
+  <!-- Read steps -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="430" y="248" width="270" height="150" rx="18" fill="#18181b"/>
+    <text x="462" y="292" font-size="15" font-weight="800" letter-spacing="2" fill="#34d399">STEP 1</text>
+    <text x="462" y="330" font-size="25" font-weight="800" fill="#ffffff">Resume reader</text>
+    <text x="462" y="362" font-size="15" fill="#a1a1aa">PDF se text nikalta hai</text>
+
+    <rect x="430" y="438" width="270" height="150" rx="18" fill="#18181b"/>
+    <text x="462" y="482" font-size="15" font-weight="800" letter-spacing="2" fill="#34d399">STEP 2</text>
+    <text x="462" y="520" font-size="25" font-weight="800" fill="#ffffff">JD reader</text>
+    <text x="462" y="552" font-size="15" fill="#a1a1aa">JD ki skills dhundhta hai</text>
+  </g>
+
+  <!-- Check steps -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="790" y="248" width="300" height="150" rx="18" fill="#064e3b"/>
+    <text x="822" y="292" font-size="15" font-weight="800" letter-spacing="2" fill="#a7f3d0">STEP 3 · MATCHER</text>
+    <text x="822" y="330" font-size="25" font-weight="800" fill="#ffffff">Score counted</text>
+    <text x="822" y="360" font-size="15" fill="#d1fae5">5 of 8 skills = 62%</text>
+    <rect x="822" y="372" width="236" height="8" fill="#065f46"/>
+    <rect x="822" y="372" width="146" height="8" fill="#34d399">
+      <animate attributeName="width" values="0;146" dur="1.8s" fill="freeze"/>
+    </rect>
+
+    <rect x="790" y="438" width="300" height="190" rx="18" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="822" y="482" font-size="15" font-weight="800" letter-spacing="2" fill="#047857">STEP 4 · HYBRID RAG</text>
+    <text x="822" y="518" font-size="25" font-weight="800" fill="#18181b">Evidence finder</text>
+    <g font-size="15" fill="#52525b">
+      <text x="822" y="550">Section chunks — Skills, Projects</text>
+      <text x="822" y="576">Gemini embeddings — meaning numbers</text>
+      <text x="822" y="602">Chroma in memory — vector search</text>
+    </g>
+  </g>
+
+  <!-- Write steps -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="1160" y="248" width="300" height="150" rx="18" fill="#18181b"/>
+    <text x="1192" y="292" font-size="15" font-weight="800" letter-spacing="2" fill="#34d399">STEP 5</text>
+    <text x="1192" y="330" font-size="25" font-weight="800" fill="#ffffff">Resume improver</text>
+    <text x="1192" y="362" font-size="15" fill="#a1a1aa">5 honest suggestions</text>
+
+    <rect x="1160" y="438" width="300" height="150" rx="18" fill="#18181b"/>
+    <text x="1192" y="482" font-size="15" font-weight="800" letter-spacing="2" fill="#34d399">STEP 6</text>
+    <text x="1192" y="520" font-size="25" font-weight="800" fill="#ffffff">Interview questions</text>
+    <text x="1192" y="552" font-size="15" fill="#a1a1aa">8 focused questions</text>
+
+    <rect x="1160" y="618" width="300" height="64" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="1310" y="646" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">Gemini primary</text>
+    <text x="1310" y="668" text-anchor="middle" font-size="13" fill="#047857">Groq backup if Gemini fails</text>
+  </g>
+
+  <!-- Shared state -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="430" y="618" width="660" height="64" rx="14" fill="#ffffff" stroke="#d4d4d8" stroke-dasharray="8 6"/>
+    <text x="760" y="646" text-anchor="middle" font-size="16" font-weight="800" fill="#18181b">Shared state — agent ki notebook</text>
+    <text x="760" y="668" text-anchor="middle" font-size="13" fill="#71717a">har step apna result likhta hai, agla step wahi padhta hai</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#047857" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path id="p1" d="M334 323H420"/>
+    <path id="p2" d="M334 513H420"/>
+    <path id="p3" d="M700 323H780"/>
+    <path id="p4" d="M565 398V428"/>
+    <path id="p5" d="M940 398V428"/>
+    <path id="p6" d="M1090 323H1150"/>
+    <path id="p7" d="M1310 398V428"/>
+  </g>
+  <g fill="#059669">
+    <circle r="6"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="6"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="6"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+  </g>
+
+  <!-- Result -->
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="726" width="1472" height="118" rx="18" fill="#18181b"/>
+    <text x="100" y="772" font-size="15" font-weight="800" letter-spacing="2" fill="#a1a1aa">FINAL RESULT</text>
+    <text x="100" y="812" font-size="27" font-weight="800" fill="#ffffff">Score · Evidence · Missing skills · Suggestions · Interview questions</text>
+    <text x="1500" y="812" text-anchor="end" font-size="18" font-weight="800" fill="#34d399">No proof, no claim</text>
+  </g>
+</svg>
