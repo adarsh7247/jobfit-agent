@@ -1,7 +1,7 @@
 # Agent steps. Each node does one job and updates the state.
 
 from agent.state import JobFitState
-from rag.chunker import split_into_chunks
+from rag.chunker import split_with_metadata
 from rag.evidence import find_skill_evidence
 from rag.vector_store import build_vector_store, search_chunks_mmr
 from services.llm import ask_llm
@@ -29,9 +29,10 @@ def matcher_node(state: JobFitState) -> dict:
 
 
 def rag_retriever_node(state: JobFitState) -> dict:
-    # Store resume chunks in Chroma, retrieve the most relevant
-    # ones with MMR, and find proof for each JD skill.
-    chunks = split_into_chunks(state["resume_text"])
+    # Store resume chunks with section labels in Chroma,
+    # retrieve the most relevant ones with MMR,
+    # and find proof for each JD skill.
+    chunks = split_with_metadata(state["resume_text"], source="resume")
     collection = build_vector_store(chunks)
     retrieved = search_chunks_mmr(
         collection,
@@ -52,6 +53,7 @@ for the job description below.
 Rules:
 - Do not invent skills or experience the candidate does not have.
 - For missing skills, suggest learning or a small project, not fake claims.
+- Never suggest adding missing skills to the resume or summary.
 - Use simple, clear English.
 
 Job description:

@@ -9,15 +9,27 @@ import chromadb
 from rag.embeddings import get_embeddings
 
 
-def build_vector_store(chunks: list[str], collection_name: str = "jobfit"):
+def build_vector_store(chunks, collection_name: str = "jobfit"):
+    # Accepts plain text chunks or chunks with metadata labels.
     client = chromadb.EphemeralClient()
     collection = client.get_or_create_collection(name=collection_name)
 
-    embeddings = get_embeddings().embed_documents(chunks)
+    texts = []
+    metadatas = []
+    for chunk in chunks:
+        if isinstance(chunk, dict):
+            texts.append(chunk["text"])
+            metadatas.append(chunk["metadata"])
+        else:
+            texts.append(chunk)
+            metadatas.append({"section": "Unknown", "source": "resume"})
+
+    embeddings = get_embeddings().embed_documents(texts)
     collection.add(
-        ids=[str(i) for i in range(len(chunks))],
-        documents=chunks,
+        ids=[str(i) for i in range(len(texts))],
+        documents=texts,
         embeddings=embeddings,
+        metadatas=metadatas,
     )
     return collection
 
@@ -48,8 +60,8 @@ def search_chunks_mmr(
     lambda_mult: float = 0.5,
 ) -> list[str]:
     # MMR: pick chunks that match the question but do not
-    # repeat each other. lambda_mult 0.5 means half weight
-    # to relevance, half weight to diversity.
+    # repeat each other. lambda_mult 0.8 works best here:
+    # mostly relevance, a little diversity.
     query_embedding = get_embeddings().embed_query(question)
     result = collection.query(
         query_embeddings=[query_embedding],
@@ -97,19 +109,27 @@ def search_with_scores(
     top_k: int = 1,
 ) -> list[dict]:
     # Like search_chunks, but also returns a relevance score
-    # between 0 and 1. Higher means stronger evidence.
+    # and the section label of each chunk.
     query_embedding = get_embeddings().embed_query(question)
     result = collection.query(
         query_embeddings=[query_embedding],
         n_results=top_k,
-        include=["documents", "embeddings", "distances"],
+        include=["documents", "embeddings", "distances", "metadatas"],
     )
 
     documents = result["documents"][0]
     embeddings = result["embeddings"][0]
+    metadatas = result["metadatas"][0]
 
     scored = []
-    for document, embedding in zip(documents, embeddings):
+    for document, embedding, metadata in zip(documents, embeddings, metadatas):
         score = _cosine_similarity(query_embedding, embedding)
-        scored.append({"document": document, "score": round(score, 3)})
+        scored.append(
+            {
+                "document": document,
+                "score": round(score, 3),
+                "section": metadata.get("section", "Unknown"),
+                "source": metadata.get("source", "resume"),
+            }
+        )
     return scored

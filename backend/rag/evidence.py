@@ -43,6 +43,7 @@ def find_skill_evidence(collection, jd_skills: list[str]) -> list[dict]:
                     "found": True,
                     "score": proof["score"],
                     "evidence": proof["document"],
+                    "section": proof.get("section"),
                 }
             )
         else:
@@ -52,6 +53,7 @@ def find_skill_evidence(collection, jd_skills: list[str]) -> list[dict]:
                     "found": False,
                     "score": candidates[0]["score"] if candidates else 0,
                     "evidence": None,
+                    "section": None,
                 }
             )
 
