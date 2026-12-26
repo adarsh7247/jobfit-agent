@@ -15,6 +15,9 @@ questions.
 
 <img src="assets/typing.svg" alt="JobFit Agent highlights" width="560" />
 
+**Try it live: https://jobfit-agent.vercel.app**
+(The free backend may take up to a minute to wake on first use.)
+
 <br/>
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -325,7 +328,7 @@ jobfit-agent/
   the list is not counted yet.
 - Evidence proves a skill is mentioned in the resume, not the depth of
   experience behind it.
-- The app currently runs locally; there is no hosted live demo yet.
+- The hosted free backend may take up to a minute to wake on first use.
 
 <br/>
 
@@ -335,7 +338,7 @@ jobfit-agent/
 - [ ] JD-side chunking and requirement-level evidence
 - [ ] Larger skill taxonomy with categories
 - [x] Demo GIF and video
-- [ ] Hosted deployment
+- [x] Hosted deployment
 
 <br/>
 
