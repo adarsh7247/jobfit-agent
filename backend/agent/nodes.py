@@ -2,7 +2,8 @@
 
 from agent.state import JobFitState
 from rag.chunker import split_into_chunks
-from rag.vector_store import build_vector_store, search_chunks
+from rag.evidence import find_skill_evidence
+from rag.vector_store import build_vector_store, search_chunks_mmr
 from services.llm import ask_llm
 from services.pdf_reader import extract_text_from_pdf
 from services.skill_matcher import find_skills, match_skills
@@ -28,10 +29,18 @@ def matcher_node(state: JobFitState) -> dict:
 
 
 def rag_retriever_node(state: JobFitState) -> dict:
+    # Store resume chunks in Chroma, retrieve the most relevant
+    # ones with MMR, and find proof for each JD skill.
     chunks = split_into_chunks(state["resume_text"])
     collection = build_vector_store(chunks)
-    retrieved = search_chunks(collection, state["jd_text"], top_k=5)
-    return {"retrieved_chunks": retrieved}
+    retrieved = search_chunks_mmr(
+        collection,
+        state["jd_text"],
+        top_k=5,
+        lambda_mult=0.8,
+    )
+    evidence = find_skill_evidence(collection, state["jd_skills"])
+    return {"retrieved_chunks": retrieved, "skill_evidence": evidence}
 
 
 def improver_node(state: JobFitState) -> dict:

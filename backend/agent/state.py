@@ -15,3 +15,4 @@ class JobFitState(TypedDict, total=False):
     retrieved_chunks: list[str]
     suggestions: str
     interview_questions: str
+    skill_evidence: list[dict]
